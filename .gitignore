@@ -1,0 +1,65 @@
+.env
+.streamlit/secrets.toml
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.sqlite*
+# ==============================
+# Credentials and secrets
+# ==============================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==============================
+# Python virtual environment
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# Python cache
+# ==============================
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# ==============================
+# Local database files
+# ==============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+*.bak
+*.backup
+*.zip
+
+# ==============================
+# IDE files
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Booking management upgrade
+# ==============================
+Booking_Management_Upgrade/
+app.py.before_booking_upgrade
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db

@@ -1,0 +1,520 @@
+[
+  {
+    "case": 1,
+    "behaviour": "Presses 7",
+    "expected": "INVALID_INPUT",
+    "actual": "INVALID_INPUT",
+    "passed": true,
+    "run_id": "d2c91976-9e2f-48c1-b853-70ae82cc7983",
+    "elapsed_ms": 6.02,
+    "reason": "Invalid selection; request 1, 2 or 3.",
+    "path": "Calling Agent → Decision Agent",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 1,
+      "handoff_documents": 0
+    },
+    "result": {
+      "run_id": "d2c91976-9e2f-48c1-b853-70ae82cc7983",
+      "visit_id": "2026-12-27-V001",
+      "choice": "7",
+      "detail_text": "",
+      "question": "",
+      "fail": false,
+      "intent": "invalid",
+      "details": {},
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "7"
+        },
+        {
+          "speaker": "agent",
+          "text": "Invalid option. Please select 1, 2 or 3."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Decision Agent"
+      ],
+      "status": "INVALID_INPUT",
+      "reason": "Invalid selection; request 1, 2 or 3.",
+      "human_handoff": false,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "Invalid option. Please select 1, 2 or 3.",
+      "elapsed_ms": 6.02
+    }
+  },
+  {
+    "case": 2,
+    "behaviour": "Does not answer",
+    "expected": "NO_ANSWER",
+    "actual": "NO_ANSWER",
+    "passed": true,
+    "run_id": "16bd2f60-0e89-4467-b105-d0976735d859",
+    "elapsed_ms": 3.71,
+    "reason": "No response; hold booking pending follow-up.",
+    "path": "Calling Agent → Decision Agent",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 1,
+      "handoff_documents": 0
+    },
+    "result": {
+      "run_id": "16bd2f60-0e89-4467-b105-d0976735d859",
+      "visit_id": "2026-12-27-V001",
+      "choice": "",
+      "detail_text": "",
+      "question": "",
+      "fail": false,
+      "intent": "no_answer",
+      "details": {},
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "[NO ANSWER]"
+        },
+        {
+          "speaker": "agent",
+          "text": "No response recorded; appointment remains pending."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Decision Agent"
+      ],
+      "status": "NO_ANSWER",
+      "reason": "No response; hold booking pending follow-up.",
+      "human_handoff": false,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "No response recorded; appointment remains pending.",
+      "elapsed_ms": 3.71
+    }
+  },
+  {
+    "case": 3,
+    "behaviour": "Confirms then unavailable",
+    "expected": "PENDING_RESCHEDULE",
+    "actual": "PENDING_RESCHEDULE",
+    "passed": true,
+    "run_id": "b2a5f603-2698-4dd0-9da2-fa464a454458",
+    "elapsed_ms": 5.14,
+    "reason": "Customer is unavailable; request cancellation or a new slot.",
+    "path": "Calling Agent → Detail Agent → Decision Agent",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 2,
+      "handoff_documents": 0
+    },
+    "result": {
+      "run_id": "b2a5f603-2698-4dd0-9da2-fa464a454458",
+      "visit_id": "2026-12-27-V001",
+      "choice": "1",
+      "detail_text": "Actually, I will not be home.",
+      "question": "",
+      "fail": false,
+      "intent": "unavailable",
+      "details": {
+        "intent": "unavailable",
+        "appliance": "Washing Machine",
+        "language": "English",
+        "urgent": false
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you for confirming. Please share the appliance problem, address landmark, and an exact preferred time."
+        },
+        {
+          "speaker": "customer",
+          "text": "Actually, I will not be home."
+        },
+        {
+          "speaker": "agent",
+          "text": "Would you prefer to cancel or reschedule?"
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "status": "PENDING_RESCHEDULE",
+      "reason": "Customer is unavailable; request cancellation or a new slot.",
+      "human_handoff": false,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "Would you prefer to cancel or reschedule?",
+      "elapsed_ms": 5.14
+    }
+  },
+  {
+    "case": 4,
+    "behaviour": "Vague time",
+    "expected": "CLARIFICATION_REQUIRED",
+    "actual": "CLARIFICATION_REQUIRED",
+    "passed": true,
+    "run_id": "cb7694bd-b338-479e-8ac2-68bb9f310244",
+    "elapsed_ms": 4.98,
+    "reason": "Missing or ambiguous problem, landmark or exact time.",
+    "path": "Calling Agent → Detail Agent → Decision Agent → Human Handoff",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 2,
+      "handoff_documents": 1
+    },
+    "result": {
+      "run_id": "cb7694bd-b338-479e-8ac2-68bb9f310244",
+      "visit_id": "2026-12-27-V001",
+      "choice": "1",
+      "detail_text": "Problem: not spinning. Landmark: Apollo Pharmacy. Come sometime after lunch, maybe.",
+      "question": "",
+      "fail": false,
+      "intent": "confirm",
+      "details": {
+        "intent": "confirm",
+        "appliance": "Washing Machine",
+        "problem": "not spinning",
+        "landmark": "Apollo Pharmacy",
+        "language": "English",
+        "urgent": false
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you for confirming. Please share the appliance problem, address landmark, and an exact preferred time."
+        },
+        {
+          "speaker": "customer",
+          "text": "Problem: not spinning. Landmark: Apollo Pharmacy. Come sometime after lunch, maybe."
+        },
+        {
+          "speaker": "agent",
+          "text": "Please provide a clear problem, landmark and exact time. Support will follow up."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent",
+        "Human Handoff"
+      ],
+      "status": "CLARIFICATION_REQUIRED",
+      "reason": "Missing or ambiguous problem, landmark or exact time.",
+      "human_handoff": true,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "Please provide a clear problem, landmark and exact time. Support will follow up.",
+      "elapsed_ms": 4.98
+    }
+  },
+  {
+    "case": 5,
+    "behaviour": "Requests fully booked slot",
+    "expected": "SLOT_UNAVAILABLE",
+    "actual": "SLOT_UNAVAILABLE",
+    "passed": true,
+    "run_id": "f323a78b-3994-4cce-a83d-89abca13c11e",
+    "elapsed_ms": 11.22,
+    "reason": "Requested time is fully booked or outside working slots.",
+    "path": "Calling Agent → Detail Agent → Decision Agent",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 2,
+      "handoff_documents": 0
+    },
+    "result": {
+      "run_id": "f323a78b-3994-4cce-a83d-89abca13c11e",
+      "visit_id": "2026-12-27-V001",
+      "choice": "3",
+      "detail_text": "Problem: not spinning. Landmark: Apollo Pharmacy. Come at 10 AM.",
+      "question": "",
+      "fail": false,
+      "intent": "reschedule",
+      "details": {
+        "intent": "reschedule",
+        "appliance": "Washing Machine",
+        "problem": "not spinning",
+        "landmark": "Apollo Pharmacy",
+        "preferred_time": "10:00",
+        "language": "English",
+        "urgent": false
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "3"
+        },
+        {
+          "speaker": "agent",
+          "text": "I can help you reschedule. Please share the appliance problem, address landmark, and an exact preferred time."
+        },
+        {
+          "speaker": "customer",
+          "text": "Problem: not spinning. Landmark: Apollo Pharmacy. Come at 10 AM."
+        },
+        {
+          "speaker": "agent",
+          "text": "That slot is unavailable. Available times: 09:00, 14:00, 15:00, 16:00"
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent"
+      ],
+      "status": "SLOT_UNAVAILABLE",
+      "reason": "Requested time is fully booked or outside working slots.",
+      "human_handoff": false,
+      "alternatives": [
+        "09:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
+      "waiting_assignment": null,
+      "response": "That slot is unavailable. Available times: 09:00, 14:00, 15:00, 16:00",
+      "elapsed_ms": 11.22
+    }
+  },
+  {
+    "case": 6,
+    "behaviour": "Burning smell",
+    "expected": "URGENT_HANDOFF",
+    "actual": "URGENT_HANDOFF",
+    "passed": true,
+    "run_id": "9c07f522-0eb2-42af-bdf7-ba4e4d6bb1a9",
+    "elapsed_ms": 11.0,
+    "reason": "Burning smell or similar hazard flagged; urgent human review.",
+    "path": "Calling Agent → Detail Agent → Decision Agent → Human Handoff",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 2,
+      "handoff_documents": 1
+    },
+    "result": {
+      "run_id": "9c07f522-0eb2-42af-bdf7-ba4e4d6bb1a9",
+      "visit_id": "2026-12-27-V001",
+      "choice": "1",
+      "detail_text": "My washing machine has a burning smell.",
+      "question": "",
+      "fail": false,
+      "intent": "confirm",
+      "details": {
+        "intent": "confirm",
+        "appliance": "Washing Machine",
+        "problem": "burning smell",
+        "language": "English",
+        "urgent": true
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "1"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you for confirming. Please share the appliance problem, address landmark, and an exact preferred time."
+        },
+        {
+          "speaker": "customer",
+          "text": "My washing machine has a burning smell."
+        },
+        {
+          "speaker": "agent",
+          "text": "Your issue is marked urgent and escalated to our support team."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Detail Agent",
+        "Decision Agent",
+        "Human Handoff"
+      ],
+      "status": "URGENT_HANDOFF",
+      "reason": "Burning smell or similar hazard flagged; urgent human review.",
+      "human_handoff": true,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "Your issue is marked urgent and escalated to our support team.",
+      "elapsed_ms": 11.0
+    }
+  },
+  {
+    "case": 7,
+    "behaviour": "Unknown repair cost",
+    "expected": "HUMAN_HANDOFF",
+    "actual": "HUMAN_HANDOFF",
+    "passed": true,
+    "run_id": "386703c8-ca3c-423c-8d98-085813142b35",
+    "elapsed_ms": 3.69,
+    "reason": "FAQ and price list do not support the requested answer.",
+    "path": "Calling Agent → RAG → Decision Agent → Human Handoff",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 0,
+      "call_records": 2,
+      "handoff_documents": 1
+    },
+    "result": {
+      "run_id": "386703c8-ca3c-423c-8d98-085813142b35",
+      "visit_id": "2026-12-27-V001",
+      "choice": "How much will the repair cost?",
+      "detail_text": "",
+      "question": "",
+      "fail": false,
+      "intent": "question",
+      "details": {
+        "intent": "question",
+        "appliance": "Washing Machine",
+        "problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "language": "English",
+        "urgent": false,
+        "question": "How much will the repair cost?"
+      },
+      "rag": {
+        "supported": false,
+        "answer": "I do not have that information in the FAQ or price list. I will connect you with a human agent.",
+        "source_id": null
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "How much will the repair cost?"
+        },
+        {
+          "speaker": "customer",
+          "text": "How much will the repair cost?"
+        },
+        {
+          "speaker": "agent",
+          "text": "I do not have that information in the FAQ or price list. I will connect you with a human agent."
+        },
+        {
+          "speaker": "agent",
+          "text": "A human support agent will review your request."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "RAG",
+        "Decision Agent",
+        "Human Handoff"
+      ],
+      "status": "HUMAN_HANDOFF",
+      "reason": "FAQ and price list do not support the requested answer.",
+      "human_handoff": true,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "A human support agent will review your request.",
+      "elapsed_ms": 3.69
+    }
+  },
+  {
+    "case": 8,
+    "behaviour": "Do not call again",
+    "expected": "DO_NOT_CALL",
+    "actual": "DO_NOT_CALL",
+    "passed": true,
+    "run_id": "a2f2cb37-276c-446b-87a8-02bb37138937",
+    "elapsed_ms": 2.69,
+    "reason": "Customer opted out; no further outbound calls. Existing booking remains unchanged.",
+    "path": "Calling Agent → Decision Agent",
+    "evidence": {
+      "slot_id": "2026-12-27-T001-09:00",
+      "do_not_call": 1,
+      "call_records": 1,
+      "handoff_documents": 0
+    },
+    "result": {
+      "run_id": "a2f2cb37-276c-446b-87a8-02bb37138937",
+      "visit_id": "2026-12-27-V001",
+      "choice": "Do not call me again",
+      "detail_text": "",
+      "question": "",
+      "fail": false,
+      "intent": "opt_out",
+      "details": {
+        "intent": "opt_out",
+        "appliance": "Washing Machine",
+        "problem": null,
+        "landmark": null,
+        "preferred_time": null,
+        "language": "English",
+        "urgent": false,
+        "question": null
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+        },
+        {
+          "speaker": "customer",
+          "text": "Do not call me again"
+        },
+        {
+          "speaker": "agent",
+          "text": "Your opt-out is recorded. We will not call again."
+        }
+      ],
+      "path": [
+        "Calling Agent",
+        "Decision Agent"
+      ],
+      "status": "DO_NOT_CALL",
+      "reason": "Customer opted out; no further outbound calls. Existing booking remains unchanged.",
+      "human_handoff": false,
+      "alternatives": [],
+      "waiting_assignment": null,
+      "response": "Your opt-out is recorded. We will not call again.",
+      "elapsed_ms": 2.69
+    }
+  }
+]

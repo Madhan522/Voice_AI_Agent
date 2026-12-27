@@ -1,0 +1,23 @@
+digraph Integration {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.35, ranksep=.45, fontname="Arial", labelloc=t,
+    label="VOICE AI AGENT | Proposed booking-platform integration", fontsize=23];
+  node [shape=box, style="rounded,filled", fillcolor="#EDF5F8", color="#31516A", fontname="Arial", fontsize=12, margin=".16,.12"];
+  edge [fontname="Arial", fontsize=10, color="#49667A"];
+  platform [label="Existing booking platform\nGET /visits?date=...\nPATCH /visits/{id}"];
+  api [label="Integration API\nPOST /confirmation-jobs\nPOST /webhooks/call-events\nVerify signed events + deduplicate"];
+  telephony [label="Consent-based telephony\nCall / DTMF / no-answer events"];
+  {rank=same;platform;api;telephony;}
+  platform -> api [label="Bookings / updates",dir=both];
+  telephony -> api [label="Signed webhooks",dir=both];
+  graphnode [label="LangGraph multi-agent workflow\nCalling → Detail → Decision\nConditional routing + state",fillcolor="#E4F1DC"];
+  api -> graphnode [label="Conversation + booking ID"];
+  postgres [label="PostgreSQL\ncustomers • technicians • slots\nvisits • waiting_list • call_responses\nfinal_schedule + unique slot constraint",fillcolor="#DBEEFC"];
+  mongo [label="MongoDB\ncall_logs: transcript, JSON,\nreason, human_handoff, run_id",fillcolor="#E4F2E1"];
+  rag [label="RAG\nAuthored FAQ / price list\nFAISS + LangChain",fillcolor="#F0E6FF"];
+  human [label="Human support queue\nPOST /handoffs\nUrgent / unknown / unclear",fillcolor="#FFF0DB"];
+  tracing [label="LangSmith\nTrace nodes and model calls\nSuccess and failure evidence",fillcolor="#F0E6FF"];
+  {rank=same;postgres;mongo;rag;human;tracing;}
+  graphnode -> postgres [label="Atomic reservation",dir=both];graphnode -> mongo [label="Persist logs"];graphnode -> rag [label="Retrieve evidence",dir=both];graphnode -> human [label="Escalation"];graphnode -> tracing [style=dashed,label="Observe"];
+  failures [label="FAILURE HANDLING | bounded retries + idempotency keys + transactional outbox / reconciliation\nReserve pending slots; never retry opted-out contacts; escalate unresolved cases; alert on outages.\nTLS, secret manager, scoped service accounts, synthetic data only for assignment demo.",fillcolor="#FFF9E9", color="#AF8246",fontsize=12];
+  postgres -> failures [style=invis];mongo -> failures [style=invis];rag -> failures [style=invis];human -> failures [style=invis];tracing -> failures [style=invis];
+}

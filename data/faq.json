@@ -1,0 +1,8 @@
+[
+ {"id":"F01","question":"What appliances do you repair?","keywords":["appliances","which appliance","repair service","कौन से उपकरण","kaun se"],"answer":"We service washing machines, refrigerators, air conditioners and microwaves."},
+ {"id":"F02","question":"What are your working hours?","keywords":["working hours","opening hours","service hours","working time","काम का समय","samay"],"answer":"Our service hours are 9 AM to 6 PM."},
+ {"id":"F03","question":"How can I cancel my appointment?","keywords":["how to cancel","how can i cancel","cancel policy","कैसे रद्द","cancel kaise"],"answer":"Select option 2 during the confirmation call to cancel the appointment."},
+ {"id":"F04","question":"How can I reschedule?","keywords":["how to reschedule","how can i reschedule","reschedule policy","कैसे बदल","reschedule kaise"],"answer":"Select option 3 and choose an available time slot."},
+ {"id":"F05","question":"What should I prepare for the visit?","keywords":["prepare for","before visit","bring","तैयारी","taiyari"],"answer":"Please provide a landmark and ensure the appliance is accessible."},
+ {"id":"F06","question":"Is payment possible after inspection?","keywords":["payment","pay after","भुगतान","payment kaise"],"answer":"Payment details will be confirmed by the technician after inspection."}
+]
